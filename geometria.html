@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Áreas y perímetros | EduTools</title><link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo"><span class="logo-icon">E</span><span>Edu<span class="accent">Tools</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Inicio</a>
+      <a href="ecuaciones.html" >Ecuaciones</a>
+      <a href="geometria.html" class="active">Geometría</a>
+      <a href="calificaciones.html" >Calificaciones</a>
+    </nav>
+    <div class="nav-status"><span class="status-dot"></span> Plataforma educativa</div>
+  </header>
+  <main class="container page-container">
+    <div class="page-heading"><span class="tag">GEOMETRÍA</span><h1>Áreas y <span class="gradient-text">perímetros</span></h1>
+      <p>Selecciona una figura, introduce sus medidas y calcula sus propiedades.</p></div>
+    <section class="panel">
+      <div class="shape-tabs" role="group" aria-label="Seleccionar figura">
+        <button type="button" class="shape-tab active" data-shape="square">□ Cuadrado</button>
+        <button type="button" class="shape-tab" data-shape="rectangle">▭ Rectángulo</button>
+        <button type="button" class="shape-tab" data-shape="triangle">△ Triángulo</button>
+        <button type="button" class="shape-tab" data-shape="circle">○ Círculo</button>
+      </div>
+      <div class="geometry-layout">
+        <div class="shape-illustration" id="shapeIllustration"><div class="shape-square"></div><span>Cuadrado</span></div>
+        <div class="geometry-form">
+          <h2 id="shapeTitle">Cuadrado</h2>
+          <p class="muted" id="shapeFormula">Área = lado × lado · Perímetro = 4 × lado</p>
+          <form id="geometryForm">
+            <div id="geometryInputs" class="form-grid">
+              <label>Lado<input type="number" id="side" min="0" step="any" placeholder="Ej. 5" required></label>
+            </div>
+            <button class="main-button" type="submit">Calcular <span>→</span></button>
+          </form>
+          <div id="geometryResult" class="result-box compact" aria-live="polite"><div class="result-empty">Los resultados aparecerán aquí.</div></div>
+        </div>
+      </div>
+    </section>
+    <a href="index.html" class="back-link">← Volver al inicio</a>
+  </main>
+</body>
+</html>

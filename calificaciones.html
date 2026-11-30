@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de calificaciones | EduTools</title><link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo"><span class="logo-icon">E</span><span>Edu<span class="accent">Tools</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Inicio</a>
+      <a href="ecuaciones.html" >Ecuaciones</a>
+      <a href="geometria.html" >Geometría</a>
+      <a href="calificaciones.html" class="active">Calificaciones</a>
+    </nav>
+    <div class="nav-status"><span class="status-dot"></span> Plataforma educativa</div>
+  </header>
+  <main class="container page-container">
+    <div class="page-heading"><span class="tag">ACADÉMICO</span><h1>Registro de <span class="gradient-text">calificaciones</span></h1>
+      <p>Agrega alumnos y registra sus notas de tres parciales. Los datos se guardan en este navegador.</p></div>
+    <section class="panel">
+      <h2 class="panel-title">Registrar alumno</h2>
+      <form id="gradeForm">
+        <div class="form-grid two">
+          <label>Nombre del alumno<input type="text" id="studentName" placeholder="Nombre completo" maxlength="80" required></label>
+          <label>Matrícula<input type="text" id="studentId" placeholder="Ej. 2026001" maxlength="30" required></label>
+          <label>Especialidad<input type="text" id="studentSpecialty" placeholder="Ej. Informática" maxlength="80" required></label>
+          <label>Primer parcial (0–100)<input type="number" id="grade1" min="0" max="100" step="any" placeholder="0–100" required></label>
+          <label>Segundo parcial (0–100)<input type="number" id="grade2" min="0" max="100" step="any" placeholder="0–100" required></label>
+          <label>Tercer parcial (0–100)<input type="number" id="grade3" min="0" max="100" step="any" placeholder="0–100" required></label>
+        </div>
+        <div class="button-row"><button type="submit" class="main-button">Guardar alumno <span>→</span></button></div>
+      </form>
+    </section>
+    <section class="panel table-panel">
+      <div class="table-heading"><div><h2 class="panel-title">Alumnos registrados</h2><p class="muted">El promedio se calcula automáticamente. Los registros no se pueden eliminar desde esta plataforma.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Alumno</th><th>Matrícula</th><th>Especialidad</th><th>Parcial 1</th><th>Parcial 2</th><th>Parcial 3</th><th>Promedio</th></tr></thead><tbody id="studentsTable"><tr><td colspan="7" class="empty-cell">Todavía no hay alumnos registrados.</td></tr></tbody></table></div>
+      <p class="storage-note">ℹ Los registros permanecen guardados en el navegador de este dispositivo.</p>
+    </section>
+    <a href="index.html" class="back-link">← Volver al inicio</a>
+  </main>
+</body>
+</html>

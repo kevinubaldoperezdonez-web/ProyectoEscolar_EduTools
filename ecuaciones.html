@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecuaciones cuadráticas | EduTools</title><link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo"><span class="logo-icon">E</span><span>Edu<span class="accent">Tools</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Inicio</a>
+      <a href="ecuaciones.html" class="active">Ecuaciones</a>
+      <a href="geometria.html" >Geometría</a>
+      <a href="calificaciones.html" >Calificaciones</a>
+    </nav>
+    <div class="nav-status"><span class="status-dot"></span> Plataforma educativa</div>
+  </header>
+  <main class="container page-container">
+    <div class="page-heading"><span class="tag">MATEMÁTICAS</span><h1>Solucionador de <span class="gradient-text">ecuaciones</span></h1>
+      <p>Introduce los coeficientes de la ecuación ax² + bx + c = 0 para encontrar sus soluciones.</p></div>
+    <section class="panel calculator-panel">
+      <div class="equation-preview">ax² + bx + c = 0</div>
+      <form id="quadraticForm">
+        <div class="form-grid three">
+          <label>Coeficiente A<input type="number" id="coefA" step="any" value="1" required></label>
+          <label>Coeficiente B<input type="number" id="coefB" step="any" value="-5" required></label>
+          <label>Coeficiente C<input type="number" id="coefC" step="any" value="6" required></label>
+        </div>
+        <div class="button-row"><button class="main-button" type="submit">Resolver ecuación <span>→</span></button><button class="secondary-button" type="reset" id="resetQuadratic">Limpiar</button></div>
+      </form>
+      <div id="quadraticResult" class="result-box" aria-live="polite"><div class="result-empty">Ingresa los coeficientes y presiona “Resolver ecuación”.</div></div>
+    </section>
+    <a href="index.html" class="back-link">← Volver al inicio</a>
+  </main>
+</body>
+</html>
