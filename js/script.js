@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupQuadratic();
   setupGeometry();
   setupGrades();
+  setupInventory();
 });
 
 function formatNumber(value) {
@@ -163,6 +164,225 @@ function setupGrades() {
     save(); form.reset();
   });
   render();
+}
+
+function setupInventory() {
+  const form = document.getElementById("productForm");
+  if (!form) return;
+
+  const feedback = document.getElementById("inventoryFeedback");
+  const table = document.getElementById("productsTable");
+  const search = document.getElementById("productSearch");
+  const productId = document.getElementById("productId");
+  const codeInput = document.getElementById("productCode");
+  const nameInput = document.getElementById("productName");
+  const categoryInput = document.getElementById("productCategory");
+  const quantityInput = document.getElementById("productQuantity");
+  const priceInput = document.getElementById("productPrice");
+  const supplierInput = document.getElementById("productSupplier");
+  const descriptionInput = document.getElementById("productDescription");
+  const formTitle = document.getElementById("productFormTitle");
+  const saveButton = document.getElementById("saveProductButton");
+  const cancelButton = document.getElementById("cancelEditButton");
+  const storageKey = "edutools_products_v1";
+  let products = [];
+
+  function showFeedback(message, type) {
+    feedback.textContent = message;
+    feedback.className = `alert alert-${type}`;
+    feedback.setAttribute("role", type === "danger" ? "alert" : "status");
+  }
+
+  try {
+    const storedProducts = localStorage.getItem(storageKey);
+    products = storedProducts ? JSON.parse(storedProducts) : [];
+    if (!Array.isArray(products) || products.some(product =>
+      !product || typeof product.id !== "string" ||
+      typeof product.code !== "string" || typeof product.name !== "string" ||
+      typeof product.category !== "string" || typeof product.supplier !== "string" ||
+      typeof product.description !== "string" ||
+      !Number.isInteger(product.quantity) || product.quantity < 0 ||
+      !Number.isFinite(product.price) || product.price < 0
+    )) {
+      throw new Error("Los datos guardados no tienen el formato esperado.");
+    }
+  } catch {
+    showFeedback("No se pudieron leer los productos guardados. Revisa el almacenamiento de este navegador antes de continuar.", "danger");
+    form.querySelectorAll("input, textarea, button").forEach(control => { control.disabled = true; });
+    renderProducts();
+    return;
+  }
+
+  function formatPrice(value) {
+    return `$${new Intl.NumberFormat("es-MX", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(value)}`;
+  }
+
+  function saveProducts(nextProducts) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(nextProducts));
+    } catch {
+      showFeedback("No se pudieron guardar los cambios. Revisa el espacio disponible y los permisos de almacenamiento del navegador.", "danger");
+      return false;
+    }
+    products = nextProducts;
+    renderProducts();
+    return true;
+  }
+
+  function updateSummary() {
+    document.getElementById("inventoryCount").textContent = String(products.length);
+    document.getElementById("inventoryUnits").textContent = String(
+      products.reduce((total, product) => total + product.quantity, 0)
+    );
+    document.getElementById("inventoryValue").textContent = formatPrice(
+      products.reduce((total, product) => total + product.quantity * product.price, 0)
+    );
+  }
+
+  function createCell(value) {
+    const cell = document.createElement("td");
+    cell.textContent = value;
+    return cell;
+  }
+
+  function renderProducts() {
+    const query = search.value.trim().toLowerCase();
+    const visibleProducts = products.filter(product =>
+      [product.code, product.name, product.category, product.supplier]
+        .some(value => value.toLowerCase().includes(query))
+    );
+    table.replaceChildren();
+
+    if (!visibleProducts.length) {
+      const row = document.createElement("tr");
+      const cell = document.createElement("td");
+      cell.colSpan = 7;
+      cell.className = "text-center inventory-empty";
+      cell.textContent = products.length
+        ? "No hay productos que coincidan con la búsqueda."
+        : "Todavía no hay productos registrados.";
+      row.append(cell);
+      table.append(row);
+    } else {
+      visibleProducts.forEach(product => {
+        const row = document.createElement("tr");
+        row.append(createCell(product.code));
+
+        const nameCell = document.createElement("td");
+        const name = document.createElement("strong");
+        name.textContent = product.name;
+        nameCell.append(name);
+        if (product.description) {
+          const description = document.createElement("small");
+          description.className = "d-block inventory-description";
+          description.textContent = product.description;
+          nameCell.append(description);
+        }
+        row.append(nameCell, createCell(product.category), createCell(String(product.quantity)));
+        row.append(createCell(formatPrice(product.price)), createCell(product.supplier || "—"));
+
+        const actions = document.createElement("td");
+        actions.className = "text-nowrap";
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "btn btn-sm btn-outline-primary me-1";
+        editButton.textContent = "Editar";
+        editButton.addEventListener("click", () => startEditing(product));
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "btn btn-sm btn-outline-danger";
+        deleteButton.textContent = "Eliminar";
+        deleteButton.addEventListener("click", () => deleteProduct(product));
+        actions.append(editButton, deleteButton);
+        row.append(actions);
+        table.append(row);
+      });
+    }
+    updateSummary();
+  }
+
+  function resetForm() {
+    form.reset();
+    productId.value = "";
+    formTitle.textContent = "Registrar producto";
+    saveButton.textContent = "Guardar producto";
+    cancelButton.classList.add("d-none");
+  }
+
+  function startEditing(product) {
+    productId.value = product.id;
+    codeInput.value = product.code;
+    nameInput.value = product.name;
+    categoryInput.value = product.category;
+    quantityInput.value = String(product.quantity);
+    priceInput.value = String(product.price);
+    supplierInput.value = product.supplier;
+    descriptionInput.value = product.description;
+    formTitle.textContent = `Editar producto: ${product.name}`;
+    saveButton.textContent = "Guardar cambios";
+    cancelButton.classList.remove("d-none");
+    feedback.className = "alert d-none";
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+    codeInput.focus({ preventScroll: true });
+  }
+
+  function deleteProduct(product) {
+    if (!window.confirm(`¿Eliminar el producto "${product.name}"?`)) return;
+    if (saveProducts(products.filter(item => item.id !== product.id))) {
+      if (productId.value === product.id) resetForm();
+      showFeedback("El producto se eliminó correctamente.", "success");
+    }
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const code = codeInput.value.trim();
+    const name = nameInput.value.trim();
+    const category = categoryInput.value.trim();
+    const quantity = Number(quantityInput.value);
+    const price = Number(priceInput.value);
+    if (!code || !name || !category || !Number.isInteger(quantity) || quantity < 0 || !Number.isFinite(price) || price < 0) {
+      showFeedback("Completa los campos obligatorios con una cantidad entera y un precio válido (cero o mayor).", "danger");
+      return;
+    }
+
+    const editingId = productId.value;
+    if (products.some(product =>
+      product.code.toLowerCase() === code.toLowerCase() && product.id !== editingId
+    )) {
+      showFeedback("Ya existe un producto con ese código. Cada código debe ser único.", "danger");
+      return;
+    }
+
+    const product = {
+      id: editingId || (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`),
+      code,
+      name,
+      category,
+      quantity,
+      price,
+      supplier: supplierInput.value.trim(),
+      description: descriptionInput.value.trim()
+    };
+    const nextProducts = editingId
+      ? products.map(item => item.id === editingId ? product : item)
+      : [...products, product];
+
+    if (saveProducts(nextProducts)) {
+      resetForm();
+      showFeedback(editingId ? "Los cambios del producto se guardaron correctamente." : "El producto se guardó correctamente.", "success");
+    }
+  });
+
+  cancelButton.addEventListener("click", () => {
+    resetForm();
+    feedback.className = "alert d-none";
+  });
+  search.addEventListener("input", renderProducts);
+  renderProducts();
 }
 
 function escapeHTML(value) {

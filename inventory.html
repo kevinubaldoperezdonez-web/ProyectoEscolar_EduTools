@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Registra, busca y edita productos de tu inventario con EduTools.">
+  <title>Inventario de productos | EduTools</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo"><span class="logo-icon">E</span><span>Edu<span class="accent">Tools</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Inicio</a>
+      <a href="ecuaciones.html">Ecuaciones</a>
+      <a href="geometria.html">Geometría</a>
+      <a href="calificaciones.html">Calificaciones</a>
+      <a href="bootstrap.html">Bootstrap</a>
+      <a href="inventory.html" class="active" aria-current="page">Inventario</a>
+    </nav>
+    <div class="nav-status"><span class="status-dot"></span> Plataforma educativa</div>
+  </header>
+
+  <main class="container-fluid page-container inventory-page px-3 px-lg-5">
+    <section class="page-heading">
+      <span class="tag">CONTROL DE PRODUCTOS</span>
+      <h1>Inventario de <span class="gradient-text">productos</span></h1>
+      <p>Registra productos, consulta existencias y mantén actualizados sus datos.</p>
+    </section>
+
+    <div id="inventoryFeedback" class="alert d-none" role="status" aria-live="polite"></div>
+
+    <section class="row g-3 mb-4" aria-label="Resumen del inventario">
+      <div class="col-md-4">
+        <article class="card inventory-stat h-100"><div class="card-body">
+          <p class="inventory-stat-label">PRODUCTOS REGISTRADOS</p>
+          <p class="inventory-stat-value" id="inventoryCount">0</p>
+        </div></article>
+      </div>
+      <div class="col-md-4">
+        <article class="card inventory-stat h-100"><div class="card-body">
+          <p class="inventory-stat-label">UNIDADES EN EXISTENCIA</p>
+          <p class="inventory-stat-value" id="inventoryUnits">0</p>
+        </div></article>
+      </div>
+      <div class="col-md-4">
+        <article class="card inventory-stat h-100"><div class="card-body">
+          <p class="inventory-stat-label">VALOR DEL INVENTARIO</p>
+          <p class="inventory-stat-value" id="inventoryValue">$0.00</p>
+        </div></article>
+      </div>
+    </section>
+
+    <section class="card inventory-panel mb-4">
+      <div class="card-body p-4 p-lg-5">
+        <div class="mb-4">
+          <h2 class="panel-title mb-2" id="productFormTitle">Registrar producto</h2>
+          <p class="muted mb-0">Completa los datos del producto. Los campos marcados con * son obligatorios.</p>
+        </div>
+        <form id="productForm">
+          <input type="hidden" id="productId">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label for="productCode" class="form-label">Código / SKU *</label>
+              <input type="text" class="form-control" id="productCode" maxlength="40" placeholder="Ej. PROD-001" required>
+            </div>
+            <div class="col-md-4">
+              <label for="productName" class="form-label">Nombre del producto *</label>
+              <input type="text" class="form-control" id="productName" maxlength="100" placeholder="Ej. Cuaderno profesional" required>
+            </div>
+            <div class="col-md-4">
+              <label for="productCategory" class="form-label">Categoría *</label>
+              <input type="text" class="form-control" id="productCategory" maxlength="60" list="categoryOptions" placeholder="Ej. Papelería" required>
+              <datalist id="categoryOptions">
+                <option value="Papelería"><option value="Electrónica"><option value="Alimentos">
+                <option value="Ropa"><option value="Hogar"><option value="Otros">
+              </datalist>
+            </div>
+            <div class="col-md-4">
+              <label for="productQuantity" class="form-label">Cantidad en existencia *</label>
+              <input type="number" class="form-control" id="productQuantity" min="0" step="1" placeholder="Ej. 25" required>
+            </div>
+            <div class="col-md-4">
+              <label for="productPrice" class="form-label">Precio unitario ($) *</label>
+              <input type="number" class="form-control" id="productPrice" min="0" step="0.01" placeholder="Ej. 49.90" required>
+            </div>
+            <div class="col-md-4">
+              <label for="productSupplier" class="form-label">Proveedor</label>
+              <input type="text" class="form-control" id="productSupplier" maxlength="100" placeholder="Nombre del proveedor (opcional)">
+            </div>
+            <div class="col-12">
+              <label for="productDescription" class="form-label">Descripción</label>
+              <textarea class="form-control" id="productDescription" rows="2" maxlength="250" placeholder="Detalles adicionales del producto (opcional)"></textarea>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <button type="submit" class="btn btn-primary" id="saveProductButton">Guardar producto</button>
+            <button type="button" class="btn btn-outline-secondary d-none" id="cancelEditButton">Cancelar edición</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card inventory-panel">
+      <div class="card-body p-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+          <div>
+            <h2 class="panel-title mb-1">Productos registrados</h2>
+            <p class="muted mb-0">Puedes editar o eliminar cada registro. Los datos se guardan en este navegador.</p>
+          </div>
+          <div class="inventory-search">
+            <label for="productSearch" class="visually-hidden">Buscar producto</label>
+            <input type="search" class="form-control" id="productSearch" placeholder="Buscar por código, nombre o categoría">
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle inventory-table mb-0">
+            <thead>
+              <tr><th scope="col">Código</th><th scope="col">Producto</th><th scope="col">Categoría</th><th scope="col">Cantidad</th><th scope="col">Precio</th><th scope="col">Proveedor</th><th scope="col">Acciones</th></tr>
+            </thead>
+            <tbody id="productsTable"></tbody>
+          </table>
+        </div>
+        <p class="storage-note mb-0 mt-3">Los precios se muestran en la moneda que utilices al registrarlos.</p>
+      </div>
+    </section>
+
+    <a href="index.html" class="back-link">← Volver al inicio</a>
+  </main>
+</body>
+</html>

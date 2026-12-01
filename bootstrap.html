@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aprende qué es Bootstrap, para qué sirve y cómo ayuda a crear páginas web adaptables.">
+  <title>¿Qué es Bootstrap? | EduTools</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo"><span class="logo-icon">E</span><span>Edu<span class="accent">Tools</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Inicio</a>
+      <a href="ecuaciones.html">Ecuaciones</a>
+      <a href="geometria.html">Geometría</a>
+      <a href="calificaciones.html">Calificaciones</a>
+      <a href="bootstrap.html" class="active" aria-current="page">Bootstrap</a>
+      <a href="inventory.html">Inventario</a>
+    </nav>
+    <div class="nav-status"><span class="status-dot"></span> Plataforma educativa</div>
+  </header>
+
+  <main class="container page-container bootstrap-page">
+    <section class="page-heading">
+      <span class="tag">DESARROLLO WEB</span>
+      <h1>¿Qué es <span class="gradient-text">Bootstrap</span>?</h1>
+      <p>Es un framework de código abierto que ofrece estilos, componentes y herramientas para crear sitios web de manera más rápida y adaptable a distintos dispositivos.</p>
+    </section>
+
+    <section class="panel bootstrap-intro">
+      <div class="bootstrap-mark" aria-hidden="true">B</div>
+      <div>
+        <h2 class="panel-title">Diseña sin empezar desde cero</h2>
+        <p class="muted">Bootstrap reúne código CSS y JavaScript listo para usar. En lugar de diseñar cada botón, menú o distribución desde el principio, puedes aprovechar sus clases y componentes y personalizarlos para tu proyecto.</p>
+      </div>
+    </section>
+
+    <section class="bootstrap-section" aria-labelledby="bootstrap-uses">
+      <div class="section-heading">
+        <div><span class="tag">¿PARA QUÉ SIRVE?</span><h2 id="bootstrap-uses">Herramientas para construir páginas</h2><p>Estas son algunas de las tareas que facilita.</p></div>
+      </div>
+      <div class="bootstrap-grid">
+        <article class="panel bootstrap-card">
+          <div class="bootstrap-card-icon">▦</div>
+          <h3>Diseño adaptable</h3>
+          <p class="muted">Su sistema de cuadrícula ayuda a acomodar el contenido en celulares, tabletas y computadoras.</p>
+        </article>
+        <article class="panel bootstrap-card">
+          <div class="bootstrap-card-icon">◈</div>
+          <h3>Componentes listos</h3>
+          <p class="muted">Incluye elementos comunes como botones, menús de navegación, tarjetas, alertas y ventanas modales.</p>
+        </article>
+        <article class="panel bootstrap-card">
+          <div class="bootstrap-card-icon">✳</div>
+          <h3>Estilos más rápidos</h3>
+          <p class="muted">Sus clases utilitarias permiten ajustar colores, espacios, alineación y tamaño directamente en el HTML.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel bootstrap-example">
+      <span class="tag">EJEMPLO SENCILLO</span>
+      <h2 class="panel-title">Un botón con Bootstrap</h2>
+      <p class="muted">Al agregar las clases <code>btn</code> y <code>btn-primary</code>, Bootstrap aplica el estilo de botón y su apariencia principal:</p>
+      <pre><code>&lt;button class="btn btn-primary"&gt;
+  Haz clic aquí
+&lt;/button&gt;</code></pre>
+      <p class="muted">Las clases funcionan cuando Bootstrap está agregado al proyecto. Este fragmento es solo demostrativo; la sección Inventario utiliza Bootstrap para su diseño.</p>
+    </section>
+
+    <section class="panel bootstrap-summary">
+      <h2 class="panel-title">En pocas palabras</h2>
+      <p class="muted">Bootstrap es como una caja de herramientas para el diseño web: ayuda a crear interfaces consistentes y adaptables reutilizando estilos y componentes. Es útil para prototipos, proyectos escolares y sitios completos; aun así, puedes personalizarlo o escribir tus propios estilos cuando lo necesites.</p>
+    </section>
+
+    <a href="index.html" class="back-link">← Volver al inicio</a>
+  </main>
+</body>
+</html>
